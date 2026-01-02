@@ -1,0 +1,147 @@
+﻿@model Malith_Test2.Models.Attendance.AttendanceChangeRequestViewModel
+
+@{
+    ViewBag.Title = "Attendance Change Request";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Hidden("submitChangeRequestUrl", Url.Action("SubmitChangeRequest", "Attendance"), new { id = "submitChangeRequestUrl" })
+@Html.Hidden("getMyChangeRequestsUrl", Url.Action("GetMyChangeRequests", "Attendance"), new { id = "getMyChangeRequestsUrl" })
+
+<div class="content__header content__boxed rounded-0">
+    <div class="content__wrap d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("EmployeeDashboard", "Employee")">Dashboard</a></li>
+                <li class="breadcrumb-item active">Attendance Change Request</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="content__boxed mt-3 px-3">
+
+    <div class="card shadow-sm mb-3">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0 text-white">Submit Attendance Change Request</h5>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "attendanceChangeForm" }))
+            {
+                @Html.HiddenFor(m => m.Id, new { id = "requestId" })
+
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.Date, htmlAttributes: new { @class = "form-label" })
+                        @Html.TextBox("Date", Model.Date.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date", @readonly = "readonly", id = "requestDate" })
+                        <span class="text-danger small error-message" id="requestDateError"></span>
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.InTime, htmlAttributes: new { @class = "form-label" })
+                        @Html.TextBox("InTime", Model.InTime.ToString(@"hh\:mm"), new { @class = "form-control", type = "time", @readonly = "readonly", id = "requestInTime" })
+                        <span class="text-danger small error-message" id="requestInTimeError"></span>
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.OutTime, htmlAttributes: new { @class = "form-label" })
+                        @Html.TextBox("OutTime", Model.OutTime.ToString(@"hh\:mm"), new { @class = "form-control", type = "time", @readonly = "readonly", id = "requestOutTime" })
+                        <span class="text-danger small error-message" id="requestOutTimeError"></span>
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.Reason, htmlAttributes: new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.Reason, new { @class = "form-control", placeholder = "Enter reason", id = "requestReason" })
+                        <span class="text-danger small error-message" id="requestReasonError"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-2">
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.RealInTime, htmlAttributes: new { @class = "form-label" })
+                        @Html.TextBox("RealInTime", Model.RealInTime.ToString(@"hh\:mm"), new { @class = "form-control", type = "time", id = "realInTime" })
+                        <span class="text-danger small error-message" id="realInTimeError"></span>
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(m => m.RealOutTime, htmlAttributes: new { @class = "form-label" })
+                        @Html.TextBox("RealOutTime", Model.RealOutTime.ToString(@"hh\:mm"), new { @class = "form-control", type = "time", id = "realOutTime" })
+                        <span class="text-danger small error-message" id="realOutTimeError"></span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="d-flex">
+                <button type="button" id="btnSubmitRequest" class="btn btn-primary me-2">Submit</button>
+                <button type="button" id="btnResetRequest" class="btn btn-secondary">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    @Html.Label("Status", "Filter by Status")
+                    @Html.DropDownList("filterStatus", new SelectList(new[] {
+                        new { Value = "", Text = "All" },
+                        new { Value = "Pending", Text = "Pending" },
+                        new { Value = "Approved", Text = "Approved" },
+                        new { Value = "Rejected", Text = "Rejected" }
+                    }, "Value", "Text"), "All", new { @class = "form-control", id = "filterStatus" })
+                </div>
+                <div class="col-md-3">
+                    @Html.Label("filterDate", "Filter by Date")
+                    @Html.TextBox("filterDate", null, new { @class = "form-control", type = "date", id = "filterDate" })
+                </div>
+                <div class="col-md-2 d-flex gap-2">
+                    <button class="btn btn-primary w-100" id="btnFilterRequests">Filter</button>
+                    <button class="btn btn-secondary w-100" id="btnClearRequests">Clear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3 d-flex align-items-center">
+            @Html.Label("pageSize", "Page Size", htmlAttributes: new { @class = "me-2 mb-0" })
+            @Html.DropDownList("pageSize", new SelectList(new[] { 5, 10, 20, 50 }, 10), new { @class = "form-control w-auto", id = "pageSize" })
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0 text-white">My Attendance Change Requests</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped" id="requestTable">
+                    <thead class="table-primary text-center">
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>In Time</th>
+                            <th>Out Time</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Reason for Reject</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Loaded via Ajax -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="noRequestData" class="text-center text-muted py-3" style="display:none;">
+                No requests submitted
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/Content/Scripts/Attendance/AttendanceChangeRequest.js?v=1.0.1"></script>
+}

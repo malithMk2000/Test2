@@ -1,0 +1,136 @@
+﻿@{
+    ViewBag.Title = "Attendance Change Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Hidden("getRequestsUrl", Url.Action("GetChangeRequests", "Attendance"), new { id = "getRequestsUrl" })
+@Html.Hidden("approveRequestUrl", Url.Action("ApproveRequest", "Attendance"), new { id = "approveRequestUrl" })
+@Html.Hidden("rejectRequestUrl", Url.Action("RejectRequest", "Attendance"), new { id = "rejectRequestUrl" })
+
+<div class="content__header content__boxed rounded-0">
+    <div class="content__wrap">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="@Url.Action("AdminDashboard", "Admin")">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Attendance Chnage Requests</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="content__boxed mt-3 px-3">
+
+    <!-- FILTER SECTION -->
+    <!-- FILTER SECTION -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-3">
+                    <label class="form-label">Filter by Employee</label>
+                    <select class="form-control" id="filterEmployee">
+                        <option value="">All Employees</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Status</label>
+                    <select class="form-control" id="filterStatus">
+                        <option value="">All</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">From Date</label>
+                    <input type="date" class="form-control" id="filterFromDate">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">To Date</label>
+                    <input type="date" class="form-control" id="filterToDate">
+                </div>
+
+                <!-- Move buttons to next row -->
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-md-2 d-flex gap-2">
+                    <button class="btn btn-primary w-100" id="btnFilterRequests">
+                        Filter
+                    </button>
+                    <button class="btn btn-secondary w-100" id="btnClearFilters">
+                        Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="row mb-3">
+        <div class="col-md-3 d-flex align-items-center">
+            <label for="pageSize" class="me-2 mb-0">Page Size</label>
+            <select class="form-control w-auto" id="pageSize">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- TABLE SECTION -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped" id="changeRequestTable">
+                    <thead class="table-primary text-center">
+                        <tr>
+                            <th>#</th>
+                            <th>Employee</th>
+                            <th>Date</th>
+                            <th>In Time</th>
+                            <th>Out Time</th>
+                            <th>Reason</th>
+                            <th>Admin Response</th>
+                            <th>Status</th>
+                            <th style="width:15%">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- Loaded via Ajax -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="noRequests" class="text-center text-muted py-3" style="display:none;">
+                No attendance change requests found
+            </div>
+
+            <nav>
+                <ul class="pagination justify-content-center mt-2" id="paginationRequests">
+                    <li class="page-item" id="prevPageReq">
+                        <a class="page-link" href="#">Previous</a>
+                    </li>
+                    <span id="pageNumbersReq"></span>
+                    <li class="page-item" id="nextPageReq">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/Content/Scripts/Attendance/ViewAttendanceChangeRequests.js?v=1.0.0"></script>
+}

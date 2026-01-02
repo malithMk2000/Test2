@@ -1,0 +1,41 @@
+﻿.required-mark {
+    color: #f22314;
+    margin-left: 3px;
+}
+
+.select2-selection--single {
+    height: 37px !important;
+    align-content: center;
+    border: var(--bs-border-width) solid var(--bs-border-color) !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    margin-top: 5px;
+}
+
+input[type="color"] {
+    height: 37px !important;
+}
+
+.btn-header-new-list {
+    min-width: 75px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    font-size: small;
+}
+
+.btn-list-filter {
+    min-width: 75px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-right: 5px;
+}
+
+.btn-entry-actions {
+    min-width: 75px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-right: 5px;
+}

@@ -1,0 +1,84 @@
+﻿@{
+    ViewBag.Title = "OT Rates Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Hidden("saveOTRateUrl", Url.Action("SaveOTRate", "OT"), new { id = "saveOTRateUrl" })
+@Html.Hidden("getOTRatesUrl", Url.Action("GetOTRates", "OT"), new { id = "getOTRatesUrl" })
+@Html.Hidden("getOTRateByIdUrl", Url.Action("GetOTRateById", "OT"), new { id = "getOTRateByIdUrl" })
+@Html.Hidden("deleteOTRateUrl", Url.Action("DeleteOTRate", "OT"), new { id = "deleteOTRateUrl" })
+<!-- PAGE HEADER -->
+<div class="content__header content__boxed rounded-0">
+    <div class="content__wrap">
+        <h3 class="text-white">OT Rates Management</h3>
+    </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="content__boxed mt-3 px-3">
+
+    <!-- FORM TO ADD OT RATE -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0 text-white">Add OT Rate</h5>
+        </div>
+        <div class="card-body">
+            <form id="otRateForm">
+                <input type="hidden" id="otRateId" value="0" />
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">OT Type <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="otType" placeholder="e.g. Early OT, Normal OT" />
+                        <span class="text-danger small error-message" id="otTypeError"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Hourly Rate ($) <span class="text-danger">*</span></label>
+                        <input type="number" step="0.01" class="form-control" id="hourlyRate" placeholder="Enter hourly rate" />
+                        <span class="text-danger small error-message" id="hourlyRateError"></span>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12 text-end">
+                        <button type="button" id="btnSaveOTRate" class="btn btn-primary px-4">Save</button>
+                        <button type="button" id="btnResetOTRate" class="btn btn-secondary px-4 ms-2">Reset</button>
+                    </div>
+                </div>
+            </form>
+
+            <div id="otRateMessage" class="alert mt-3" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- TABLE TO DISPLAY OT RATES -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped" id="otRateTable">
+                    <thead class="table-primary text-center">
+                        <tr>
+                            <th style="width:5%">#</th>
+                            <th>OT Type</th>
+                            <th>Hourly Rate ($)</th>
+                            <th style="width:15%">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Loaded via Ajax -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="noOTRates" class="text-center text-muted py-3" style="display:none;">
+                No OT rates defined
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/Content/Scripts/Attendance/OTRates.js?v=1.0.0"></script>
+}

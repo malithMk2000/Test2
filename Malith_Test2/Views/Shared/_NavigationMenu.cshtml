@@ -1,0 +1,225 @@
+﻿@{
+    Layout = null;
+}
+
+<!-- MAIN NAVIGATION -->
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+<nav id="mainnav-container" class="mainnav">
+    <div class="mainnav__inner">
+
+        <!-- Navigation menu -->
+        <div class="mainnav__top-content scrollable-content pb-5">
+
+
+            <!-- Profile Widget -->
+            <div id="_dm-mainnavProfile" class="mainnav__widget my-3 hv-outline-parent">
+
+                <!-- Profile picture  -->
+                <div class="mininav-toggle text-center py-2">
+                    <img class="mainnav__avatar img-md rounded-circle hv-oc" src="/Content/img/profile-photos/1.png" alt="Profile Picture">
+                </div>
+
+
+                <div class="mininav-content collapse d-mn-max">
+                    <span data-popper-arrow class="arrow"></span>
+                    <div class="d-grid">
+
+                        <!-- User name and position -->
+                        <button class="mainnav-widget-toggle d-block btn border-0 p-2" data-bs-toggle="collapse" data-bs-target="#usernav" aria-expanded="false" aria-controls="usernav">
+                         
+                                <h5 class="mb-0 me-3">Christopher Williams</h5>
+                           
+                            <small class="text-body-secondary">Administrator</small>
+                        </button>
+
+
+                    </div>
+                </div>
+
+            </div>
+            <!-- End - Profile widget -->
+            <!-- Navigation Category -->
+            <div class="mainnav__categoriy py-2">
+                <h6 class="mainnav__caption mt-0 fw-bold"> Menu </h6>
+                <ul class="mainnav__menu nav flex-column">
+                    <li class="nav-item has-sub">
+
+
+                        <a href="#" class="mininav-toggle nav-link collapsed">
+                            <i class="demo-pli-home fs-5 me-2"></i>
+                            <span class="nav-label ms-1">Users</span>
+                        </a>
+
+                        @*Dashboard submenu list*@
+                    <ul class="mininav-content nav collapse">
+                        <li data-popper-arrow class="arrow"></li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("UserCreate", "Users")" class="nav-link">Create User</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("UserList", "Users")" class="nav-link">Users List</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("UserAssignList", "Users")" class="nav-link">Assign Projects</a>
+                        </li>
+                    </ul>
+
+                    </li>
+                    <li class="nav-item has-sub">
+
+
+                        <a href="#" class="mininav-toggle nav-link collapsed">
+                            <i class="demo-pli-home fs-5 me-2"></i>
+                            <span class="nav-label ms-1">Support Desk</span>
+                        </a>
+
+                        @*Dashboard submenu list*@
+                    <ul class="mininav-content nav collapse">
+                        <li data-popper-arrow class="arrow"></li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("CreateServiceRequest", "ServiceRequests")" class="nav-link">New Service Request</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("ServiceRequestsList", "ServiceRequests")" class="nav-link">Service Request List</a>
+                        </li>
+
+                    </ul>
+
+                    </li>
+                    <li class="nav-item has-sub">
+
+
+                        <a href="#" class="mininav-toggle nav-link collapsed">
+                            <i class="demo-pli-home fs-5 me-2"></i>
+                            <span class="nav-label ms-1">Review Requests</span>
+                        </a>
+
+                        @*Dashboard submenu list*@
+                        <ul class="mininav-content nav collapse">
+                            <li data-popper-arrow class="arrow"></li>
+                            <li class="nav-item">
+                                <a href="@Url.Action("ReviewServiceRequestsList", "ReviewServiceRequests")" class="nav-link">Service Request List</a>
+                            </li>
+                        </ul>
+
+                    </li>
+
+                    <!-- SR Manage - structured collapsible menu -->
+                    <li class="nav-item has-sub">
+                        <a class="mininav-toggle nav-link d-flex align-items-center" data-bs-toggle="collapse" href="#srManageMenu" role="button" aria-expanded="false" aria-controls="srManageMenu">
+                            <i class="demo-pli-gear fs-5 me-2"></i>
+                            <span class="nav-label">SR Manage</span>
+                        </a>
+
+                        <div class="collapse" id="srManageMenu">
+                            <ul class="nav flex-column ms-3">
+                                <li class="nav-item">
+                                    <a class="nav-link" data-bs-toggle="collapse" href="#crmMenu" role="button" aria-expanded="false" aria-controls="crmMenu">
+                                        <i class="demo-pli-computer-secure fs-5 me-2"></i>
+                                        <span class="nav-label">CRM</span>
+                                    </a>
+                                    <div class="collapse" id="crmMenu">
+                                        <ul class="nav flex-column ms-3">
+                                            <li class="nav-item">
+                                                <a href="@Url.Action("BusinessPartner", "Department")" class="nav-link">Business Partner</a>
+                                                <ul class="nav flex-column ms-3">
+                                                    <li class="nav-item"><a href="@Url.Action("BusinessPartnerList", "Department")" class="nav-link">Business Partner List</a></li>
+                                                </ul>
+                                            </li>
+                                            <li class="nav-item"><a href="@Url.Action("ProductCreate", "Department")" class="nav-link">Software Products</a></li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" data-bs-toggle="collapse" href="#moduleMenu" role="button" aria-expanded="false" aria-controls="moduleMenu">Module</a>
+                                                <div class="collapse" id="moduleMenu">
+                                                    <ul class="nav flex-column ms-3">
+                                                        <li class="nav-item"><a href="@Url.Action("ModuleCreate", "Department")" class="nav-link">Module Create</a></li>
+                                                        <li class="nav-item"><a href="@Url.Action("ModuleList", "Department")" class="nav-link">Module List</a></li>
+                                                    </ul>
+                                                </div>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" data-bs-toggle="collapse" href="#projectMenu" role="button" aria-expanded="false" aria-controls="projectMenu">Project</a>
+                                                <div class="collapse" id="projectMenu">
+                                                    <ul class="nav flex-column ms-3">
+                                                        <li class="nav-item"><a href="@Url.Action("Project", "Department")" class="nav-link">Configure Project</a></li>
+                                                        <li class="nav-item"><a href="@Url.Action("BusinessPartnerList", "Department")" class="nav-link">Project List</a></li>
+                                                    
+                                                    </ul>
+                                                </div>
+                                            </li>
+                                          
+                                        </ul>
+                                    </div>
+                                </li>
+
+                                <!-- SR Manage submenu -->
+                                <li class="nav-item mt-2">
+                                    <a class="mininav-toggle nav-link d-flex align-items-center" data-bs-toggle="collapse" href="#srManageSub" role="button" aria-expanded="false" aria-controls="srManageSub">
+                                        <i class="demo-pli-gears fs-5 me-2"></i>
+                                        <span class="nav-label">SR Manage</span>
+                                    </a>
+                                    <div class="collapse" id="srManageSub">
+                                        <ul class="nav flex-column ms-3">
+                                            <li class="nav-item"><a href="@Url.Action("IssueManageList", "IssueManage")" class="nav-link">Service Request Manage</a></li>
+                                            <li class="nav-item"><a href="@Url.Action("NewIssueCreate", "IssueManage")" class="nav-link">New Service Request</a></li>
+                                        </ul>
+                                    </div>
+                                </li>
+
+                                <li class="nav-item mt-2">
+                                    <a class="mininav-toggle nav-link d-flex align-items-center" data-bs-toggle="collapse" href="#usersSub" role="button" aria-expanded="false" aria-controls="usersSub">
+                                        <i class="demo-pli-add-user fs-5 me-2"></i>
+                                        <span class="nav-label">Users</span>
+                                    </a>
+                                    <div class="collapse" id="usersSub">
+                                        <ul class="nav flex-column ms-3">
+                                            <li class="nav-item">
+                                                <a href="@Url.Action("SetupUsers", "ManageUser")" class="nav-link">Setup Users</a>
+                                                @*<ul class="nav flex-column ms-3">
+                <li class="nav-item"><a href="@Url.Action("BusinessPartnerList", "Department")" class="nav-link">Business Partner List</a></li>
+            </ul>*@
+                                            </li>
+                                            <li class="nav-item"><a href="@Url.Action("UserManage", "ManageUser")" class="nav-link">New Users</a></li>
+                                            <li class="nav-item"><a href="@Url.Action("UserManageList", "ManageUser")" class="nav-link">Users List</a></li>
+                                        </ul>
+                                    </div>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+        <!-- End - Navigation menu -->
+        <!-- Bottom navigation menu -->
+        <div class="mainnav__bottom-content border-top pb-2">
+            <ul id="mainnav" class="mainnav__menu nav flex-column">
+                <li class="nav-item has-sub">
+                    <a href="#" class="nav-link mininav-toggle collapsed" aria-expanded="false">
+                        <i class="demo-pli-unlock fs-5 me-2"></i>
+                        <span class="nav-label ms-1">Logout</span>
+                    </a>
+                    <ul class="mininav-content nav flex-column collapse">
+                        <li data-popper-arrow class="arrow"></li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">This device only</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">All Devices</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Lock screen</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <!-- End - Bottom navigation menu -->
+
+
+    </div>
+</nav>
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+<!-- END - MAIN NAVIGATION -->

@@ -1,0 +1,90 @@
+﻿@{
+    ViewBag.Title = "My Attendance";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Hidden("getAttendanceUrl", Url.Action("GetMyAttendance", "Attendance"), new { id = "getAttendanceUrl" })
+
+
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+        <div class="col-12">
+
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="text-white">My Attendance & OT Details</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- FILTER SECTION -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <label>From Date</label>
+                            <input type="date" id="fromDate" class="form-control">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>To Date</label>
+                            <input type="date" id="toDate" class="form-control">
+                        </div>
+
+                        <div class="col-md-1 d-flex align-items-end">
+                            <button class="btn btn-primary w-75" id="btnFilter">
+                                Filter
+                            </button>
+                        </div>
+
+                        <div class="col-md-1 d-flex align-items-end">
+                            <button class="btn btn-secondary w-75" id="btnReset">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TABLE -->
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" id="attendanceTable">
+                            <thead class="table-primary text-center">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Date</th>
+                                    <th>In Time</th>
+                                    <th>Out Time</th>
+                                    <th>Early OT (hrs)</th>
+                                    <th>Normal OT (hrs)</th>
+                                    <th>Total OT (hrs)</th>
+                                    <th>OT Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Loaded by Ajax -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- PAGINATION -->
+                    <nav>
+                        <ul class="pagination justify-content-center mt-3" id="pagination">
+                            <li class="page-item" id="prevPage">
+                                <a class="page-link" href="#">Previous</a>
+                            </li>
+                            <span id="pageNumbers"></span>
+                            <li class="page-item" id="nextPage">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Content/Scripts/Attendance/EmployeeAttendance.js?v=1.0.0"></script>
+}

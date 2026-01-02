@@ -1,0 +1,167 @@
+﻿@model Malith_Test2.Models.Holiday.HolidayViewModel
+
+@{
+    ViewBag.Title = "Holiday Calendar Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Hardcoded Day Types
+    var dayTypeList = new List<SelectListItem>
+    {
+        new SelectListItem { Text = "Full Day", Value = "Full Day" },
+        new SelectListItem { Text = "Half Day - Morning", Value = "Half Day - Morning" },
+        new SelectListItem { Text = "Half Day - Evening", Value = "Half Day - Evening" }
+    };
+}
+
+<div class="content__header content__boxed rounded-0">
+    <div class="content__wrap">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="@Url.Action("AdminDashboard", "Admin")">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item active">Define Holiday</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container-fluid mt-4">
+    <div class="row mb-3 align-items-center">
+        <div class="col-md-6">
+            <h2 class="text-primary"><i class="fas fa-calendar-alt"></i> Holiday Calendar</h2>
+            <p class="text-muted">Manage company holidays, public holidays, and special events.</p>
+        </div>
+        <div class="col-md-6 text-end">
+
+            <button type="button" class="btn btn-primary me-2" id="btnDefineTypes">
+                <i class="fas fa-plus-circle"></i> Define Holiday Type
+            </button>
+
+            <div class="d-inline-block small">
+                <span class="badge bg-danger me-1">Public</span>
+                <span class="badge bg-primary me-1">Company</span>
+                <span class="badge bg-success me-1">Special</span>
+                <span class="badge" style="background-color: orange;">Optional</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <div id="calendar"></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="holidayModal" tabindex="-1" aria-labelledby="holidayModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="holidayModalLabel">Manage Holiday</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="holidayForm">
+                    @Html.HiddenFor(m => m.HolidayId, new { id = "hdnHolidayId" })
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.HolidayDate, "Holiday Date", new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(m => m.HolidayDate, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control", id = "txtHolidayDate" })
+                        <span id="err_HolidayDate" class="text-danger small" style="display:none;">Holiday Date is required</span>
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.HolidayName, "Holiday Name", new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(m => m.HolidayName, new { @class = "form-control", @placeholder = "Enter holiday name", id = "txtHolidayName" })
+                        <span id="err_HolidayName" class="text-danger small" style="display:none;">Holiday Name is required</span>
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.HolidayType, "Holiday Type", new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(m => m.HolidayType, Model.HolidayTypeOptions, "-- Select Holiday Type --", new { @class = "form-select", id = "ddlHolidayType" })
+                        <span id="err_HolidayType" class="text-danger small" style="display:none;">Please select a Holiday Type</span>
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.DayType, "Day Type", new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(m => m.DayType, dayTypeList, "-- Select Day Type --", new { @class = "form-select", id = "ddlDayType" })
+                        <span id="err_DayType" class="text-danger small" style="display:none;">Please select a Day Type</span>
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Description, "Description", new { @class = "form-label fw-bold" })
+                        @Html.TextAreaFor(m => m.Description, new { @class = "form-control", @rows = "3", @placeholder = "Enter optional notes", id = "txtDescription" })
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger" id="btnDelete" style="display:none;">Delete</button>
+                <button type="button" class="btn btn-primary" id="btnSave">Save Holiday</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="holidayTypeModal" tabindex="-1" aria-labelledby="holidayTypeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title text-white" id="holidayTypeModalLabel">Define Holiday Type</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="holidayTypeForm">
+                    <input type="hidden" id="hdnHolidayTypeId" value="0" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Holiday Type Name</label>
+                        <input type="text" class="form-control" id="txtNewTypeName" placeholder="e.g. Religious Holiday" />
+                        <span id="err_NewTypeName" class="text-danger small" style="display:none;">Holiday Type Name is required</span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Color Code</label>
+                        <div class="d-flex align-items-center">
+                            <input type="color" class="form-control form-control-color" id="txtNewTypeColor" value="#563d7c" title="Choose your color">
+                            <span class="ms-2 text-muted small">Select a color for this holiday type</span>
+                        </div>
+                    </div>
+                </form>
+
+                <hr />
+
+                <h6 class="fw-bold mb-2">Added Holiday Types <small class="text-muted fw-normal">(Double click to edit)</small></h6>
+                <div class="table-responsive" style="max-height: 200px; overflow-y: auto;">
+                    <table class="table table-bordered table-sm table-striped table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-center" style="width: 20%;">Color</th>
+                                <th>Holiday Type</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tblHolidayTypesBody">
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger" id="btnDeleteType" style="display:none;">Delete</button>
+                <button type="button" class="btn btn-primary" id="btnSaveType">Save Type</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Hidden("GetHolidaysUrl", Url.Action("GetHolidays", "Holiday"))
+@Html.Hidden("SaveHolidayUrl", Url.Action("SaveHoliday", "Holiday"))
+@Html.Hidden("DeleteHolidayUrl", Url.Action("DeleteHoliday", "Holiday"))
+@Html.Hidden("SaveHolidayTypeUrl", Url.Action("SaveHolidayType", "Holiday"))
+@Html.Hidden("GetHolidayTypesListUrl", Url.Action("GetHolidayTypesList", "Holiday"))
+@Html.Hidden("DeleteHolidayTypeUrl", Url.Action("DeleteHolidayType", "Holiday"))
+
+@section Scripts {
+    <script src="~/Content/Scripts/Holiday/DefineHoliday.js?v=1.0.10"></script>
+}

@@ -1,0 +1,189 @@
+﻿@{
+    ViewBag.Title = "Employee Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Hidden("getAttendanceUrl", Url.Action("GetMyAttendance", "Attendance"))
+@Html.Hidden("getOTDetailsUrl", Url.Action("GetSalaryOTDetails", "Employee"))
+@Html.Hidden("attendanceChangeRequestUrl", Url.Action("AttendanceChangeRequest", "Attendance"))
+@Html.Hidden("GetHolidaysUrl", Url.Action("GetHolidays", "Holiday"))
+
+
+<div class="content__header content__boxed rounded-0">
+    <div class="content__wrap d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("EmployeeDashboard", "Employee")">Dashboard</a></li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="content__boxed mt-3 px-3">
+
+    <div class="row mt-3 mb-2">
+        <div class="col-12 text-end">
+            <a href="@Url.Action("AttendanceChangeRequest", "Attendance")" class="btn btn-primary">
+                Attendance Change Requests
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-3">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0 text-white">Filter Attendance</h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label>From Date</label>
+                    <input type="date" id="fromDate" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label>To Date</label>
+                    <input type="date" id="toDate" class="form-control">
+                </div>
+                <div class="col-md-1 d-flex align-items-end">
+                    <button class="btn btn-primary w-100" id="btnFilterAttendance">Filter</button>
+                </div>
+                <div class="col-md-1 d-flex align-items-end">
+                    <button class="btn btn-secondary w-100" id="btnResetAttendance">Reset</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3 d-flex align-items-center">
+            <label for="pageSize" class="me-2 mb-0">Page Size</label>
+            <select class="form-control w-auto" id="pageSize">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0 text-white">My Attendance</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped" id="attendanceTable">
+                    <thead class="table-primary text-center">
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>In Time</th>
+                            <th>Out Time</th>
+                            <th>Early OT (hrs)</th>
+                            <th>Normal OT (hrs)</th>
+                            <th>Total OT (hrs)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="noAttendance" class="text-center text-muted py-3" style="display:none;">
+                No attendance data found
+            </div>
+
+            <nav>
+                <ul class="pagination justify-content-center mt-2" id="attendancePagination">
+                    <li class="page-item" id="prevPage">
+                        <a class="page-link" href="#">Previous</a>
+                    </li>
+                    <span id="pageNumbers"></span>
+                    <li class="page-item" id="nextPage">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0 text-white">OT Details</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <td>Total Early OT (hrs)</td>
+                        <td id="totalEarlyOT">0</td>
+                    </tr>
+                    <tr>
+                        <td>Total Normal OT (hrs)</td>
+                        <td id="totalNormalOT">0</td>
+                    </tr>
+                    <tr>
+                        <td>Total OT (hrs)</td>
+                        <td id="totalOT">0</td>
+                    </tr>
+                    <tr class="table-info">
+                        <td><strong>Total OT Amount</strong></td>
+                        <td id="totalOTAmount"><strong>$0</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0 text-white"><i class="fas fa-calendar-alt me-2"></i>Holiday Calendar</h5>
+        </div>
+        <div class="card-body">
+            <div id="calendar"></div>
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" id="viewHolidayModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title">Holiday Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th class="w-25">Date:</th>
+                        <td id="viewDate"></td>
+                    </tr>
+                    <tr>
+                        <th>Holiday:</th>
+                        <td id="viewName" class="fw-bold fs-5"></td>
+                    </tr>
+                    <tr>
+                        <th>Type:</th>
+                        <td id="viewType"><span class="badge" id="viewTypeBadge"></span></td>
+                    </tr>
+                    <tr>
+                        <th>Day Type:</th>
+                        <td id="viewDayType"></td>
+                    </tr>
+                    <tr>
+                        <th>Details:</th>
+                        <td id="viewDesc" class="text-muted"></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Content/Scripts/Employee/EmployeeDashboard.js?v=1.0.5"></script>
+}

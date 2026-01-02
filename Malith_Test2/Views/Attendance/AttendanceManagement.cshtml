@@ -1,0 +1,208 @@
+﻿@model Malith_Test2.DAL.Models.Attendance.AttendanceViewModel
+
+@{
+    ViewBag.Title = "Attendance Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@* ================= AJAX URLS ================= *@
+@Html.Hidden("saveAttendanceUrl", Url.Action("SaveAttendance", "Attendance"))
+@Html.Hidden("getAttendanceUrl", Url.Action("GetAllAttendance", "Attendance"))
+@Html.Hidden("getEmployeesUrl", Url.Action("GetAllEmployees", "Employee"))
+@Html.Hidden("deleteAttendanceUrl",Url.Action("DeleteAttendance", "Attendance"),new { id = "deleteAttendanceUrl" })
+
+
+<!-- PAGE HEADER -->
+<div class="content__header content__boxed rounded-0">
+    <div class="content__wrap">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="@Url.Action("AdminDashboard", "Admin")">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item active">Mark Attendance</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="content__boxed">
+    <div class="content__wrap">
+
+        <!-- ================= ATTENDANCE FORM ================= -->
+        <div class="card shadow-sm mt-3 mb-2">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0 text-white">Attendance Management</h4>
+            </div>
+
+            <div class="card-body">
+                <form id="attendanceForm" autocomplete="off">
+
+                    @Html.HiddenFor(m => m.AttendanceId, new { id = "attendanceId" })
+
+                    <div class="row g-3">
+
+                        <!-- Employee -->
+                        <div class="col-md-4">
+                            @Html.LabelFor(m => m.EmployeeCode, "Employee", new { @class = "form-label" })
+                            <span class="text-danger">*</span>
+
+                            @Html.DropDownListFor(
+                                m => m.EmployeeCode,
+                                Enumerable.Empty<SelectListItem>(),
+                                "Select Employee",
+                                new { @class = "form-control", id = "employeeName" }
+                            )
+
+                            <span class="text-danger small error-message" id="employeeNameError"></span>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="col-md-4">
+                            @Html.LabelFor(m => m.Date, "Date", new { @class = "form-label" })
+                            <span class="text-danger">*</span>
+
+                            @Html.TextBoxFor(
+                                m => m.Date,
+                                new { @class = "form-control", type = "date", id = "attendanceDate" }
+                            )
+
+                            <span class="text-danger small error-message" id="attendanceDateError"></span>
+                        </div>
+
+                        <!-- In Time -->
+                        <div class="col-md-2">
+                            @Html.LabelFor(m => m.InTime, "In Time", new { @class = "form-label" })
+                            <span class="text-danger">*</span>
+
+                            @Html.TextBoxFor(
+                                m => m.InTime,
+                                new { @class = "form-control", type = "time", id = "inTime" }
+                            )
+
+                            <span class="text-danger small error-message" id="inTimeError"></span>
+                        </div>
+
+                        <!-- Out Time -->
+                        <div class="col-md-2">
+                            @Html.LabelFor(m => m.OutTime, "Out Time", new { @class = "form-label" })
+                            <span class="text-danger">*</span>
+
+                            @Html.TextBoxFor(
+                                m => m.OutTime,
+                                new { @class = "form-control", type = "time", id = "outTime" }
+                            )
+
+                            <span class="text-danger small error-message" id="outTimeError"></span>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="mb-3">
+            <button type="button" id="btnSaveAttendance" class="btn btn-primary me-2">Save</button>
+            <button type="button" id="resetForm" class="btn btn-secondary">Reset</button>
+        </div>
+
+        <!-- ================= ATTENDANCE TABLE ================= -->
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+
+                <!-- FILTERS -->
+                <!-- FILTERS -->
+                <div class="row mb-3 g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label class="form-label">Filter by Employee</label>
+                        @Html.DropDownList(
+                            "filterEmployee",
+                            Enumerable.Empty<SelectListItem>(),
+                            "All Employees",
+                            new { @class = "form-control", id = "filterEmployee" }
+                        )
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">From Date</label>
+                        <input type="date" class="form-control" id="fromDate" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">To Date</label>
+                        <input type="date" class="form-control" id="toDate" />
+                    </div>
+
+                    <!-- FILTER BUTTONS -->
+                    <div class="col-md-2 d-flex gap-2">
+                        <button type="button" id="btnFilter" class="btn btn-primary w-50">
+                            Filter
+                        </button>
+                        <button type="button" id="btnClearFilter" class="btn btn-secondary w-50">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- PAGE SIZE -->
+                <div class="row mb-3">
+                    <div class="col-md-3 d-flex align-items-center">
+                        <label class="me-2 mb-0">Page Size</label>
+                        <select class="form-control w-auto" id="pageSize">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped" id="attendanceTable">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>#</th>
+                                <th>Employee</th>
+                                <th>Date</th>
+                                <th>In Time</th>
+                                <th>Out Time</th>
+                                <th>Early OT</th>
+                                <th>Normal OT</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div id="noDataMessage" class="text-center text-muted py-4" style="display:none;">
+                    No data to display
+                </div>
+
+                <!-- PAGINATION -->
+                <nav>
+                    <ul class="pagination justify-content-center mt-3" id="pagination">
+                        <li class="page-item">
+                            <a class="page-link" href="#">Previous</a>
+                        </li>
+                        <span id="pageNumbers"></span>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Content/Scripts/Attendance/AttendanceManagement.js?v=1.0.4"></script>
+}

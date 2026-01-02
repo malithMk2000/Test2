@@ -1,0 +1,175 @@
+﻿@model Malith_Test2.Models.Users.UserRegistrationViewModel
+
+@{
+    ViewBag.Title = "User Registration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Hidden("getEmployeesUrl", Url.Action("GetAllEmployees", "Employee"))
+@Html.Hidden("registerUserUrl", Url.Action("Register", "User"))
+@Html.Hidden("updateUserUrl", Url.Action("Update", "User"))
+
+
+<div class="content__header content__boxed rounded-0">
+    <div class="content__wrap d-flex justify-content-between">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="@Url.Action("AdminDashboard", "Admin")">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    User Registration
+                </li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container-fluid mt-3 pt-3">
+
+    <div class="card-header text-white d-flex justify-content-end align-items-center">
+        <a href="@Url.Action("UserList", "User")"
+           class="btn btn-primary btn-sm">
+            <i class="bi bi-list"></i> List
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="text-white mb-0">User Registration</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form id="userRegistrationForm">
+                        <div class="row g-3">
+                            @Html.HiddenFor(m => m.UserId, new { id = "userId" })
+                            <!-- Employee -->
+                            <div class="col-md-3">
+                                @Html.LabelFor(m => m.EmployeeId)
+                                <span class="text-danger">*</span>
+
+                                @Html.DropDownListFor(
+                                    m => m.EmployeeId,
+                                    Enumerable.Empty<SelectListItem>(),
+                                    "Select Employee",
+                                    new
+                                {
+                                        @class = "form-control",
+                                        id = "employeeSelect",
+                                        data_selected = Model.EmployeeId
+                                    }
+                                )
+
+
+                                <span class="text-danger small error-message"
+                                      id="employeeSelectError"></span>
+                            </div>
+
+                            <!-- Username -->
+                            <div class="col-md-3">
+                                @Html.LabelFor(m => m.Username)
+                                <span class="text-danger">*</span>
+
+                                @Html.TextBoxFor(
+                                    m => m.Username,
+                                    new
+                                    {
+                                        @class = "form-control no-leading-space",
+                                        placeholder = "Enter Username",
+                                        id = "username"
+                                    }
+                                )
+
+                                <span class="text-danger small error-message"
+                                      id="usernameError"></span>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="col-md-3">
+                                @Html.LabelFor(m => m.Password)
+                                <span class="text-danger">*</span>
+
+                                @Html.PasswordFor(
+                                    m => m.Password,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Enter Password",
+                                        id = "password"
+                                    }
+                                )
+
+                                <span class="text-danger small error-message"
+                                      id="passwordError"></span>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="col-md-3">
+                                @Html.LabelFor(m => m.ConfirmPassword)
+                                <span class="text-danger">*</span>
+
+                                @Html.PasswordFor(
+                                    m => m.ConfirmPassword,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Confirm Password",
+                                        id = "confirmPassword"
+                                    }
+                                )
+
+                                <span class="text-danger small error-message"
+                                      id="confirmPasswordError"></span>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="col-md-3 mt-3">
+                                @Html.LabelFor(m => m.StatusId)
+                                <span class="text-danger">*</span>
+
+                                @Html.DropDownListFor(
+                                    m => m.StatusId,
+                                    new SelectList(Model.Statuses, "StatusId", "StatusName"),
+                                    "Select Status",
+                                    new { @class = "form-control", id = "statusId" }
+                                )
+
+                                <span class="text-danger small error-message"
+                                      id="statusError"></span>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- BUTTON CARD -->
+            <div class="card mt-3 shadow-sm">
+                <div class="card-body d-flex">
+                    <button type="button"
+                            id="btnRegisterUser"
+                            class="btn btn-primary me-2">
+                        @(Model.UserId > 0 ? "Update" : "Register")
+                    </button>
+
+
+                    <button type="reset"
+                            class="btn btn-secondary"
+                            onclick="$('#userRegistrationForm')[0].reset();">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Content/Scripts/User/UserRegistration.js?v=1.0.4"></script>
+}

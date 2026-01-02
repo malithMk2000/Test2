@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A06FEE78-5036-4310-8FA4-8A453FC1E6C5}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Malith_Test2.DAL</RootNamespace>
+    <AssemblyName>Malith_Test2.DAL</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Dapper.2.1.66\lib\net461\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=9.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.9.0.1\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Class1.cs" />
+    <Compile Include="Connection\DBConnection.cs" />
+    <Compile Include="Implementation\Account\AccountRepository.cs" />
+    <Compile Include="Implementation\Attendance\AttendanceRepository.cs" />
+    <Compile Include="Implementation\Employee\EmployeeRepository.cs" />
+    <Compile Include="Implementation\Holiday\HolidayRepository.cs" />
+    <Compile Include="Implementation\HR\SelectOptionRepository.cs" />
+    <Compile Include="Implementation\User\UserRepository.cs" />
+    <Compile Include="Models\Admin.cs" />
+    <Compile Include="Models\Attendance\AttendanceChangeRequest.cs" />
+    <Compile Include="Models\Attendance\AttendanceChangeRequestModel.cs" />
+    <Compile Include="Models\Attendance\AttendanceChangeRequestsByIdModel.cs" />
+    <Compile Include="Models\Attendance\AttendanceOTSummary.cs" />
+    <Compile Include="Models\Attendance\AttendanceViewModel.cs" />
+    <Compile Include="Models\Attendance\EmployeeAttendanceModel.cs" />
+    <Compile Include="Models\Attendance\EmployeeAttendanceViewModel.cs" />
+    <Compile Include="Models\Attendance\SubmitAttendanceChangeRequestModel.cs" />
+    <Compile Include="Models\Employee\EmployeeFilterModel.cs" />
+    <Compile Include="Models\Employee\EmployeeLogin.cs" />
+    <Compile Include="Models\Employee\EmployeeByIdModel.cs" />
+    <Compile Include="Models\Employee\EmployeeDropdownModel.cs" />
+    <Compile Include="Models\Employee\EmployeeInsertResult.cs" />
+    <Compile Include="Models\Employee\EmployeeListDto.cs" />
+    <Compile Include="Models\Employee\EmployeeModel.cs" />
+    <Compile Include="Models\Employee\EmployeeOTDetailsViewModel.cs" />
+    <Compile Include="Models\Employee\EmployeeRegisterModel.cs" />
+    <Compile Include="Models\Holiday\HolidayDataModel.cs" />
+    <Compile Include="Models\Holiday\HolidayDisplayModel.cs" />
+    <Compile Include="Models\Holiday\HolidayTypeModel.cs" />
+    <Compile Include="Models\HR\SelectOptions.cs" />
+    <Compile Include="Models\User\GetUsersModel.cs" />
+    <Compile Include="Models\User\UpdateUserModel.cs" />
+    <Compile Include="Models\User\UserModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Common\" />
+    <Folder Include="Database\" />
+    <Folder Include="Interfaces\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Malith_Test2.BAL\Malith_Test2.BAL.csproj">
+      <Project>{1e94e0b9-743b-4fd4-8ae0-a5d448654f55}</Project>
+      <Name>Malith_Test2.BAL</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
